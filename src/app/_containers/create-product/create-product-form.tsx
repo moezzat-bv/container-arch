@@ -12,8 +12,9 @@ import {
     InputGroupTextarea,
 } from "@/components/ui/input-group"
 import { useState } from "react"
+import { Spinner } from "@/components/ui/spinner";
 
-export default function Particle() {
+export default function CreateProductForm() {
     const { emit } = useContract()
     const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -115,12 +116,12 @@ export default function Particle() {
                 </form>
             </CardContent>
             <CardFooter>
-                <Field orientation="horizontal">
-                    <Button type="button" variant="outline" onClick={() => form.reset()}>
+                <Field orientation="horizontal" >
+                    <Button type="button" variant="outline" onClick={() => form.reset()} disabled={isSubmitting}>
                         Reset
                     </Button>
-                    <Button type="submit" form="bug-report-form">
-                        {isSubmitting ? 'Submitting...' : 'Submit'}
+                    <Button type="submit" form="bug-report-form" disabled={isSubmitting}>
+                        {isSubmitting ? <><Spinner /> Submitting...</> : 'Submit'}
                     </Button>
 
                 </Field>
